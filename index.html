@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bingo</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 10px;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    .number {
+      background-color: white;
+      border: 1px solid #aaa;
+      padding: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      user-select: none;
+    }
+
+    .number.marked {
+      background-color: #4caf50;
+      color: white;
+      border: 2px solid #2e7d32;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bingo - Marque os Números</h1>
+  <div class="grid" id="bingoGrid"></div>
+
+  <script>
+    const grid = document.getElementById("bingoGrid");
+
+    for (let i = 1; i <= 75; i++) {
+      const number = document.createElement("div");
+      number.classList.add("number");
+      number.textContent = i;
+      number.addEventListener("click", () => {
+        number.classList.toggle("marked");
+      });
+      grid.appendChild(number);
+    }
+  </script>
+</body>
+</html>
